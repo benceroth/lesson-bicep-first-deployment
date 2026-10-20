@@ -1,0 +1,22 @@
+{
+  "analyzers": {
+    "core": {
+      "enabled": true,
+      "rules": {
+        "no-hardcoded-env-urls": { "level": "error" },
+        "no-unused-params": { "level": "error" },
+        "no-unused-vars": { "level": "error" },
+        "no-unnecessary-dependson": { "level": "error" },
+        "outputs-should-not-contain-secrets": { "level": "error" },
+        "secure-parameter-default": { "level": "error" },
+        "use-recent-api-versions": { "level": "warning" },
+        "use-parent-property": { "level": "error" },
+        "use-resource-id-functions": { "level": "error" },
+        "simplify-interpolation": { "level": "error" },
+        "prefer-interpolation": { "level": "error" },
+        "no-hardcoded-location": { "level": "error" },
+        "explicit-values-for-loc-params": { "level": "error" }
+      }
+    }
+  }
+}

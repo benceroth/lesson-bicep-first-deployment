@@ -1,0 +1,12 @@
+MEASURED - captured by running `az bicep lint --file main.bicep` (Azure CLI 2.84.0,
+Bicep CLI 0.45.15, 2026-10-20) with this repository's bicepconfig.json. Exit code 0.
+No errors. Two warnings, because the post's file pins API version 2023-05-01 and the
+linter wants versions newer than ~2 years. The file is kept identical to the post;
+see docs/troubleshooting.md ("use-recent-api-versions warning").
+
+Warning use-recent-api-versions: Use more recent API version for 'Microsoft.Storage/storageAccounts'.
+  '2023-05-01' is 1268 days old, should be no more than 730 days old, or the most recent.
+  Acceptable versions: 2026-04-01, 2025-08-01, 2025-06-01, 2025-01-01  (main.bicep line 7)
+Warning use-recent-api-versions: Use more recent API version for 'Microsoft.Storage/storageAccounts/blobServices'.
+  '2023-05-01' is 1268 days old, should be no more than 730 days old, or the most recent.
+  Acceptable versions: 2026-04-01, 2025-08-01, 2025-06-01, 2025-01-01  (main.bicep line 26)
