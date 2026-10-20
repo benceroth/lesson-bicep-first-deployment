@@ -1,0 +1,11 @@
+# Local, generated, or private files
+*.log
+.azure/
+.vscode/
+.idea/
+*.tmp
+*.local.bicepparam
+*.local.json
+.env
+.env.*
+# Keep the one generated file we commit on purpose: arm/main.json
