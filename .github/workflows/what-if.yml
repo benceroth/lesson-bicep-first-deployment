@@ -1,0 +1,51 @@
+name: what-if
+
+# OPT-IN. Needs an Azure AD app with a federated credential (OIDC) - see docs/ci-what-if-setup.md.
+# Runs only when the repository variable ENABLE_WHATIF is 'true' (or when started manually).
+# The job only runs `what-if`; it never deploys.
+on:
+  pull_request:
+    paths: ['main.bicep', 'main.bicepparam']
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+
+jobs:
+  what-if:
+    if: ${{ vars.ENABLE_WHATIF == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Run what-if
+        id: whatif
+        run: |
+          set -o pipefail
+          az deployment group what-if \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --template-file main.bicep \
+            --no-pretty-print 2>&1 | tee whatif.txt
+
+      - name: Comment on the pull request
+        if: ${{ github.event_name == 'pull_request' && always() }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let body = fs.existsSync('whatif.txt') ? fs.readFileSync('whatif.txt', 'utf8') : '(no output)';
+            if (body.length > 60000) body = body.slice(0, 60000) + '\n... truncated ...';
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: '### Bicep what-if (preview only, nothing was deployed)\n```\n' + body + '\n```'
+            });

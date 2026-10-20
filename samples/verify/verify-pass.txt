@@ -1,0 +1,12 @@
+ILLUSTRATIVE / HAND-WRITTEN - NOT CAPTURED FROM A REAL RUN.
+What ./scripts/05-verify.sh prints when the live resource matches the declaration.
+
+Subscription: <your-subscription-name>
+Storage account: stnorthstar<unique>
+PASS  sku = Standard_LRS
+PASS  supportsHttpsTrafficOnly = true
+PASS  minimumTlsVersion = TLS1_2
+PASS  allowBlobPublicAccess = false
+PASS  deleteRetentionPolicy.enabled = true
+PASS  deleteRetentionPolicy.days = 7
+OK: live resource matches the declaration.

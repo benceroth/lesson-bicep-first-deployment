@@ -1,0 +1,69 @@
+name: validate
+
+# Offline validation: no Azure login, no secrets, no cost. Runs the same script the README tells you to run.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  BICEP_VERSION: v0.45.15
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned Bicep CLI
+        run: az bicep install --version "$BICEP_VERSION"
+
+      - name: Tool versions
+        run: bash scripts/01-install-check.sh
+
+      - name: Lint, build and assert declared settings
+        run: bash scripts/00-offline-validate.sh
+
+      - name: Build the exercise variants
+        run: |
+          for f in exercises/*.bicep; do
+            echo "building $f"
+            az bicep build --file "$f" --stdout > /dev/null
+          done
+
+      - name: Committed arm/main.json is up to date
+        run: |
+          az bicep build --file main.bicep --stdout | jq -S 'del(.metadata)' > "$RUNNER_TEMP/generated.json"
+          jq -S 'del(.metadata)' arm/main.json > "$RUNNER_TEMP/committed.json"
+          diff "$RUNNER_TEMP/committed.json" "$RUNNER_TEMP/generated.json"
+
+      - name: Parameter file compiles
+        run: az bicep build-params --file main.bicepparam --stdout > /dev/null
+
+  scripts-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: bash syntax
+        run: for f in scripts/*.sh; do bash -n "$f"; done
+      - name: PowerShell syntax
+        shell: pwsh
+        run: |
+          $bad = 0
+          foreach ($f in Get-ChildItem scripts -Filter *.ps1) {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$errors)
+            if ($errors) { $errors | ForEach-Object { Write-Error "$($f.Name): $_" -ErrorAction Continue }; $bad++ }
+          }
+          if ($bad) { exit 1 }
+
+  windows-offline:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline validation on Windows PowerShell 5.1
+        shell: powershell
+        run: .\scripts\00-offline-validate.ps1
