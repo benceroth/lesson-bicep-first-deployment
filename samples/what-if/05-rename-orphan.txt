@@ -1,0 +1,20 @@
+ILLUSTRATIVE / HAND-WRITTEN - NOT CAPTURED FROM A REAL RUN.
+Expected shape for exercise 4:
+  ./scripts/03-what-if.sh --parameters storageAccountName=stnorthstar<new-unique-name>
+Incremental mode creates the new account and does NOT touch the old one, because the old
+account is simply not part of this declaration.
+
+Resource and property changes are indicated with this symbol:
+  + Create
+
+The deployment will update the following scope:
+
+Scope: /subscriptions/<subscription-id>/resourceGroups/rg-northstar-dev
+
+  + Microsoft.Storage/storageAccounts/stnorthstar<new-unique-name> [2023-05-01]
+  + Microsoft.Storage/storageAccounts/stnorthstar<new-unique-name>/blobServices/default [2023-05-01]
+
+Resource changes: 2 to create.
+
+READ IT LIKE THIS: no "- Delete" line for the old account. It would stay in the resource
+group (and keep costing money) until you remove it deliberately. Incremental != cleanup.

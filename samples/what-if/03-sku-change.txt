@@ -1,0 +1,23 @@
+ILLUSTRATIVE / HAND-WRITTEN - NOT CAPTURED FROM A REAL RUN.
+Expected shape for exercises/02-sku-change.bicep (Standard_LRS -> Standard_GRS) against an
+account deployed from main.bicep. Whether a given SKU change is applied in place or is
+rejected depends on the SKUs involved; LRS -> GRS is an in-place change in Azure
+documentation, but confirm with your own what-if output.
+
+Resource and property changes are indicated with this symbol:
+  ~ Modify
+  = Nochange
+
+The deployment will update the following scope:
+
+Scope: /subscriptions/<subscription-id>/resourceGroups/rg-northstar-dev
+
+  ~ Microsoft.Storage/storageAccounts/stnorthstar<unique> [2023-05-01]
+    ~ sku.name: "Standard_LRS" => "Standard_GRS"
+
+  = Microsoft.Storage/storageAccounts/stnorthstar<unique>/blobServices/default [2023-05-01]
+
+Resource changes: 1 to modify, 1 no change.
+
+READ IT LIKE THIS: one property modified, nothing deleted or replaced. GRS also costs more
+than LRS - a one-line diff can be a cost decision, which is why you read what-if.

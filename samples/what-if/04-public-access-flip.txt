@@ -1,0 +1,22 @@
+ILLUSTRATIVE / HAND-WRITTEN - NOT CAPTURED FROM A REAL RUN.
+Expected shape for exercises/03-public-access.bicep (allowBlobPublicAccess false -> true).
+Preview only: do NOT deploy this variant. Some tenants block this with Azure Policy, in
+which case a real deployment would fail even though what-if looks fine.
+
+Resource and property changes are indicated with this symbol:
+  ~ Modify
+  = Nochange
+
+The deployment will update the following scope:
+
+Scope: /subscriptions/<subscription-id>/resourceGroups/rg-northstar-dev
+
+  ~ Microsoft.Storage/storageAccounts/stnorthstar<unique> [2023-05-01]
+    ~ properties.allowBlobPublicAccess: false => true
+
+  = Microsoft.Storage/storageAccounts/stnorthstar<unique>/blobServices/default [2023-05-01]
+
+Resource changes: 1 to modify, 1 no change.
+
+READ IT LIKE THIS: syntactically perfect, tiny diff, real security regression. Validation
+cannot catch this; a reviewer reading what-if (or the pull request) can.

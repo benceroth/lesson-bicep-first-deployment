@@ -1,0 +1,19 @@
+ILLUSTRATIVE / HAND-WRITTEN - NOT CAPTURED FROM A REAL RUN.
+Shows the shape of what-if after the same file was already deployed (exercise 1: idempotence).
+Real output may also list a few "Ignore" entries for read-only/defaulted properties.
+
+Resource and property changes are indicated with this symbol:
+  = Nochange
+
+The deployment will update the following scope:
+
+Scope: /subscriptions/<subscription-id>/resourceGroups/rg-northstar-dev
+
+  = Microsoft.Storage/storageAccounts/stnorthstar<unique> [2023-05-01]
+
+  = Microsoft.Storage/storageAccounts/stnorthstar<unique>/blobServices/default [2023-05-01]
+
+Resource changes: 2 no change.
+
+READ IT LIKE THIS: ARM compared the declaration with what exists and found nothing to do.
+This is idempotence - there is no state file involved, Azure is the source of state.

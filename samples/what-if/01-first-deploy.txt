@@ -1,0 +1,34 @@
+ILLUSTRATIVE / HAND-WRITTEN - NOT CAPTURED FROM A REAL RUN.
+Shows the shape of `az deployment group what-if` for a resource group that is still empty.
+The subscription ID and the unique suffix are placeholders. Real output also lists
+service-defaulted properties and may include a "false positive" note.
+
+$ ./scripts/03-what-if.sh
+
+Resource and property changes are indicated with this symbol:
+  + Create
+
+The deployment will update the following scope:
+
+Scope: /subscriptions/<subscription-id>/resourceGroups/rg-northstar-dev
+
+  + Microsoft.Storage/storageAccounts/stnorthstar<unique>/blobServices/default [2023-05-01]
+      properties.deleteRetentionPolicy.days:    7
+      properties.deleteRetentionPolicy.enabled: true
+
+  + Microsoft.Storage/storageAccounts/stnorthstar<unique> [2023-05-01]
+      kind:                                     "StorageV2"
+      location:                                 "westeurope"
+      name:                                     "stnorthstar<unique>"
+      properties.allowBlobPublicAccess:         false
+      properties.minimumTlsVersion:             "TLS1_2"
+      properties.supportsHttpsTrafficOnly:      true
+      sku.name:                                 "Standard_LRS"
+      tags.environment:                         "dev"
+      tags.owner:                               "platform-team"
+      type:                                     "Microsoft.Storage/storageAccounts"
+
+Resource changes: 2 to create.
+
+READ IT LIKE THIS: two creates, zero deletes, zero modifies. That is exactly what the
+Bicep file declares. Anything else -> stop and investigate.
