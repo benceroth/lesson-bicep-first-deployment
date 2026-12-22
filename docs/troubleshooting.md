@@ -2,7 +2,7 @@
 
 ## Offline (build / lint)
 
-**`use-recent-api-versions` warning.** `main.bicep` uses `Microsoft.Storage/...@2023-05-01`, exactly as in the article. The linter (measured on Bicep 0.45.15) warns that this version is older than ~2 years ([output](../samples/measured-lint-output.txt)). It is a warning (the rule is set to `warning` in `bicepconfig.json`), so the build and CI pass. Treat it as a review prompt: moving to a newer API version is a deliberate change - re-run what-if and read the diff. The repo keeps the article's version so the listing stays identical.
+**API-version findings.** The template uses storage API `2025-06-01` and passes the pinned Bicep 0.45.15 linter without an API-age warning. If your compiler reports a finding, review the supported resource schema and deployment preview before changing the API version. Compiler output is in [measured-lint-output.txt](../samples/measured-lint-output.txt).
 
 **`A new Bicep release is available`.** Harmless. `az bicep upgrade` updates; CI pins `v0.45.15`. A different version changes the `metadata` block in generated JSON only.
 

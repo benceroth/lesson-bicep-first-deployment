@@ -1,12 +1,39 @@
-# lesson-bicep-first-deployment
+# Your first reviewable Bicep deployment
 
-[![validate](../../actions/workflows/validate.yml/badge.svg)](../../actions/workflows/validate.yml)
+Create a development storage account and its blob-service configuration. Learn the loop: build, preview, deploy and verify. Northstar Notes is fictional.
 
-**The question:** how do you make a first Azure deployment *reviewable, previewable and repeatable* - not just shorter than ARM JSON?
+Companion material for [Stop Wrestling With ARM: Your First Useful Bicep Deployment](https://medium.com/@benceroth/building-better-azure-templates-a-beginners-guide-to-bicep-1505b049ce74). The complete template and scripts are already supplied. Start with local validation; the Azure deployment is an optional next step.
 
-**After this repo you can:** run the safe loop `build -> what-if -> named deployment -> verify`, read a `what-if` result, and treat `main.bicep` (not generated JSON) as the reviewed source.
+## Start here: validate without Azure
 
-Companion to the article *Stop Wrestling With ARM: Your First Useful Bicep Deployment* ([read it on Medium](https://medium.com/@benceroth/building-better-azure-templates-a-beginners-guide-to-bicep-1505b049ce74)). Next in the series: modules ([`lesson-bicep-modules`](https://github.com/benceroth/lesson-bicep-modules)).
+Install Azure CLI and Bicep 0.45.15 (`az bicep install --version v0.45.15`). No Azure login is needed for the first result. From this repository root, choose your shell:
+
+```powershell
+./scripts/00-offline-validate.ps1
+```
+
+```bash
+./scripts/00-offline-validate.sh
+```
+
+Expect six PASS lines for SKU, HTTPS, TLS, anonymous-blob access and retention. The Bash helper also needs Python 3. The main template uses storage API `2025-06-01`; its generated ARM file is [here](arm/main.json).
+
+A pass verifies the compiled declaration. It does not establish private networking or prove an Azure deployment. `allowBlobPublicAccess: false` disables anonymous blobs; it does not close authenticated public-endpoint access.
+
+**Next:** run `break-it/run.ps1` or `break-it/run.sh` to see three expected compiler failures. Then use the optional live workflow below. It creates billable resources in a disposable group; finish with cleanup. Cloud samples are illustrative, not captured Azure results.
+
+[Read the article](https://medium.com/@benceroth/building-better-azure-templates-a-beginners-guide-to-bicep-1505b049ce74) · [Troubleshooting](docs/troubleshooting.md)
+
+## See the design
+
+![Bicep compiles locally to ARM JSON, which is submitted to Azure Resource Manager. The deployed resource hierarchy is one storage account with its blobServices/default child.](docs/visuals/bicep-to-azure.png)
+
+*Compilation happens locally; deployment happens in Azure. The blob service is a child of the storage account.*
+
+Editable diagrams: [bicep to azure](docs/visuals/bicep-to-azure.svg).
+
+<details>
+<summary>Reference, additional experiments and validation</summary>
 
 ## Scenario
 
@@ -25,7 +52,7 @@ Tested versions: **Azure CLI 2.84.0, Bicep CLI 0.45.15** (newer should work; CI 
 ./scripts/00-offline-validate.sh
 ```
 
-You should see six `PASS` lines. Expect two `use-recent-api-versions` warnings - see [troubleshooting](docs/troubleshooting.md).
+You should see six `PASS` lines. The main template uses API version `2025-06-01`; no API-age warning is expected under the pinned compiler.
 
 ## Live path (opt-in, needs an Azure subscription)
 
@@ -78,14 +105,14 @@ samples/                illustrative what-if + verify outputs; generated line co
 
 ## Measured on this sample
 
-`main.bicep` is 39 lines (35 non-blank); the generated `arm/main.json` is 68 lines. One small file, one tool version - not a benchmark. Details in [`docs/arm-vs-bicep.md`](docs/arm-vs-bicep.md). (The article's earlier "about 35 vs about 90" figures were illustrative.)
+`main.bicep` is 39 lines (35 non-blank); the generated `arm/main.json` is 68 lines. One small file, one tool version - not a benchmark. Details in [`docs/arm-vs-bicep.md`](docs/arm-vs-bicep.md).
 
 Regenerate the committed measurements and source-to-ARM excerpt offline with `scripts/measure-lines.ps1` or `scripts/measure-lines.sh`. The output is stored in [`samples/measured-line-counts.txt`](samples/measured-line-counts.txt) and [`samples/arm-bicep-comparison.txt`](samples/arm-bicep-comparison.txt); this is compiler output, not an Azure `what-if`.
 
 ## Known limits
 
 - Hardens only the storage account settings in the article; no network rules, private endpoints, diagnostics, encryption customisation or RBAC (those are later topics).
-- Uses API version `2023-05-01`, as in the article, so the linter warns about age.
+- The template uses storage API `2025-06-01` and Bicep 0.45.15. Use the default branch for the commands in this guide.
 - what-if is a prediction, not an approval system; live-run outputs here are illustrative.
 - Single resource group scope; no modules, environments or deployment pipeline (CI only validates; optional what-if never deploys).
 - Not a cost or SKU recommendation.
@@ -93,3 +120,5 @@ Regenerate the committed measurements and source-to-ARM excerpt offline with `sc
 License: [MIT](LICENSE). Security: [SECURITY.md](SECURITY.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <sub>[Bence Roth](https://broth.hu/)</sub>
+
+</details>

@@ -9,3 +9,4 @@
 .env
 .env.*
 # Keep the one generated file we commit on purpose: arm/main.json
+/main.json

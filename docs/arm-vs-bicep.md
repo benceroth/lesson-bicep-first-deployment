@@ -42,7 +42,7 @@ param storageAccountName string = 'stnorthstar${uniqueString(resourceGroup().id)
 **The child resource and its dependency**
 
 ```bicep
-resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01' = {
+resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2025-06-01' = {
   parent: storage
   name: 'default'
 ```
