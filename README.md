@@ -117,6 +117,13 @@ Regenerate the committed measurements and source-to-ARM excerpt offline with `sc
 - Single resource group scope; no modules, environments or deployment pipeline (CI only validates; optional what-if never deploys).
 - Not a cost or SKU recommendation.
 
+## Where to go next
+
+| Repo | What it covers |
+|---|---|
+| [lesson-bicep-modules](https://github.com/benceroth/lesson-bicep-modules) | Turn a growing template into a small module |
+| [lesson-bicep-private-storage](https://github.com/benceroth/lesson-bicep-private-storage) | Close the public path to Azure Storage |
+
 License: [MIT](LICENSE). Security: [SECURITY.md](SECURITY.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <sub>[Bence Roth](https://broth.hu/)</sub>

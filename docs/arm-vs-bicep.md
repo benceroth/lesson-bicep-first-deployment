@@ -1,6 +1,6 @@
 # ARM JSON vs Bicep for this exact file
 
-The article calls its original comparison ("about 35 lines of Bicep, about 90 lines of ARM JSON") *illustrative*. This repository replaces it with numbers computed from the files here.
+The numbers here are computed from the files in this repository.
 
 ## Measured line counts
 

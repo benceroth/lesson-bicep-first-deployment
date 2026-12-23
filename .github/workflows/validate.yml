@@ -16,7 +16,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install pinned Bicep CLI
         run: az bicep install --version "$BICEP_VERSION"
@@ -46,7 +46,7 @@ jobs:
   scripts-syntax:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: bash syntax
         run: for f in scripts/*.sh; do bash -n "$f"; done
       - name: PowerShell syntax
@@ -63,7 +63,7 @@ jobs:
   windows-offline:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Offline validation on Windows PowerShell 5.1
         shell: powershell
         run: .\scripts\00-offline-validate.ps1
